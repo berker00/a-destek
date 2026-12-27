@@ -24,6 +24,8 @@ export const WIDGET_STYLES = `
   all: initial;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: #09090b;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
   --bg: #ffffff;
   --bg-subtle: #fafafa;
   --bg-muted: #f4f4f5;
@@ -317,7 +319,25 @@ export const WIDGET_STYLES = `
   background: #ffffff;
   color: var(--ink);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
+  touch-action: manipulation;
+}
+@media (max-width: 1024px), (pointer: coarse), (hover: none) {
+  .ad-input, .ad-textarea, .ad-select {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+}
+@media (max-width: 640px) {
+  .ad-panel:not(.inline) {
+    right: 12px;
+    left: 12px;
+    bottom: 72px;
+    width: auto;
+    max-width: none;
+    height: min(540px, calc(100dvh - 92px));
+    max-height: calc(100dvh - 92px);
+  }
 }
 .ad-select {
   appearance: none;

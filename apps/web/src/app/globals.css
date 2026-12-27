@@ -34,6 +34,15 @@ pre,
     Consolas, monospace;
 }
 
+/* Prevent iOS Safari / mobile browsers from auto-zooming on input focus */
+@media (max-width: 1024px), (pointer: coarse), (hover: none) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
 /* Monochrome custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;

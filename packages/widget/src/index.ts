@@ -446,6 +446,13 @@ class ADestekWidgetElement extends HTMLElement {
   }
 
   private focusReplyBox() {
+    // Avoid programmatic focus on touch/mobile devices so keyboard & viewport zoom never trigger unexpectedly
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(pointer: coarse)").matches
+    ) {
+      return;
+    }
     requestAnimationFrame(() => {
       const ta = this.shadow.querySelector(
         'form[data-form="reply"] textarea[name="body"]'
