@@ -471,31 +471,6 @@ export const WIDGET_STYLES = `
   font-weight: 600;
   letter-spacing: 0.05em;
 }
-.ad-welcome-bot-card {
-  margin-bottom: 14px;
-  padding: 10px 12px;
-  border: 1px solid #d4d4d8;
-  border-radius: 6px;
-  background: #f4f4f5;
-  color: #09090b;
-}
-.ad-welcome-bot-head {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 5px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  color: #09090b;
-}
-.ad-welcome-bot-body {
-  font-size: 12px;
-  line-height: 1.48;
-  color: #27272a;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
 .ad-msg.system {
   align-self: stretch;
   width: 100%;

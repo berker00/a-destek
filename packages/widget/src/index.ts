@@ -1056,34 +1056,12 @@ class ADestekWidgetElement extends HTMLElement {
         </div>
       `;
     } else {
-      const botCfg = this.remote.welcomeBot;
-      const botGreetingText = botCfg?.enabled
-        ? (
-            (this.locale === "en" ? botCfg.messageEn : botCfg.messageTr) ||
-            (this.locale === "en" ? botCfg.messageTr : botCfg.messageEn)
-          ).trim()
-        : "";
-      const welcomeIntroHtml = botGreetingText
-        ? `
-          <div class="ad-welcome-bot-card">
-            <div class="ad-welcome-bot-head">
-              ${ICONS.bot}
-              <span>${escapeHtml(botCfg?.botName || "A-Destek Bot")}</span>
-              <span class="ad-bot-pill">BOT</span>
-            </div>
-            <div class="ad-welcome-bot-body">${escapeHtml(botGreetingText)}</div>
-          </div>
-        `
-        : `
-          <p style="margin:0 0 14px;font-size:12px;color:#52525b;line-height:1.45;">
-            ${escapeHtml(displayGreeting)}
-          </p>
-        `;
-
       contentHtml = `
         <div class="ad-body">
           <div id="ad-notice-slot">${this.notice ? `<div class="ad-alert">${escapeHtml(this.notice)}</div>` : ""}</div>
-          ${welcomeIntroHtml}
+          <p style="margin:0 0 14px;font-size:12px;color:#52525b;line-height:1.45;">
+            ${escapeHtml(displayGreeting)}
+          </p>
           <form data-form="create">
             <div class="ad-field">
               <label class="ad-label">${escapeHtml(s.emailLabel)}</label>
