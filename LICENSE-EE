@@ -1,0 +1,32 @@
+A-Destek Commercial Enterprise & Pro Edition License (LICENSE-EE)
+
+Copyright (c) 2026 A-Destek. All rights reserved.
+
+1. Scope
+This license applies to all Pro Lifetime and Agency Lifetime features, modules,
+and directories marked as Enterprise Edition ("ee/") or gated by the A-Destek
+cryptographic license verification system within this repository.
+
+2. Grant of License
+Subject to the purchase of a valid, cryptographically signed A-Destek Lifetime
+License Key (Pro Lifetime or Agency Lifetime), A-Destek grants you a perpetual,
+non-exclusive, non-transferable right to unlock, deploy, and use the licensed
+features on your self-hosted infrastructure in accordance with your tier limits.
+
+3. Restrictions
+Without a valid A-Destek License Key, you may NOT:
+  (a) Bypass, disable, patch, or circumvent the license verification mechanism
+      or feature gates in production or commercial deployments.
+  (b) Redistribute, sublicense, or offer the Enterprise/Pro features as a
+      competing hosted SaaS service without explicit written permission.
+  (c) Remove or alter copyright notices or license headers in protected files.
+
+4. Evaluation & Contribution
+You may inspect the source code and submit bug reports or pull requests.
+Modifying or running gated code for local development/contribution testing
+does not grant production usage rights.
+
+5. Community Edition
+All core functionality, SDKs, the embeddable widget (Community tier), and the
+base WordPress integration remain freely licensed under the MIT License
+found in the root LICENSE file.

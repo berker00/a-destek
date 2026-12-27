@@ -1,0 +1,26 @@
+{
+  "name": "a-destek",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Next-generation open-core self-hosted ticket and support infrastructure for every language, platform, and website.",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "db:generate": "pnpm --filter @a-destek/api db:generate",
+    "db:migrate": "pnpm --filter @a-destek/api db:migrate",
+    "db:push": "pnpm --filter @a-destek/api db:push",
+    "license:keygen": "pnpm --filter @a-destek/license-keygen start"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3"
+  }
+}

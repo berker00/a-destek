@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-adestek}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-adestek_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-adestek}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - adestek_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-adestek} -d ${POSTGRES_DB:-adestek}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-adestek}:${POSTGRES_PASSWORD:-adestek_secret}@postgres:5432/${POSTGRES_DB:-adestek}
+      API_PORT: 4000
+      API_HOST: 0.0.0.0
+      NODE_ENV: ${NODE_ENV:-production}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      JWT_SECRET: ${JWT_SECRET:?Set a strong random JWT_SECRET (>=32 chars) in .env}
+      ADESTEK_LICENSE_KEY: ${ADESTEK_LICENSE_KEY:-}
+    volumes:
+      - adestek_uploads:/app/uploads
+    ports:
+      - "${API_PORT:-4000}:4000"
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+        NEXT_PUBLIC_WIDGET_URL: ${NEXT_PUBLIC_WIDGET_URL:-http://localhost:4000/widget/a-destek.js}
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+
+volumes:
+  adestek_pgdata:
+  adestek_uploads:

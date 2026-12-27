@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="http://localhost:4000/favicon.ico" />
+    <title>Acme Systems — Sample Client Website (A-Destek Connected)</title>
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --ink: #09090b;
+        --muted: #52525b;
+        --subtle: #71717a;
+        --border: #e4e4e7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .nav {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .nav-links a {
+        font-size: 13px;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: 5px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn:hover {
+        background: #27272a;
+      }
+      .btn-outline {
+        background: var(--surface);
+        color: var(--ink);
+        border-color: #d4d4d8;
+      }
+      .btn-outline:hover {
+        border-color: var(--ink);
+        background: #f4f4f5;
+      }
+      .hero {
+        padding: 76px 0 60px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--bg);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      h1 {
+        margin: 18px 0 14px;
+        font-size: 40px;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        max-width: 680px;
+      }
+      .lead {
+        margin: 0 0 28px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 600px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+        padding: 48px 0;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 24px;
+      }
+      .card-icon {
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--bg);
+        margin-bottom: 14px;
+      }
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .card p {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .status-bar {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 18px 20px;
+        margin-bottom: 64px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 24px 0;
+        font-size: 12px;
+        color: var(--subtle);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a href="/" class="brand">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="#09090b" />
+            <path d="M8 16L12 8L16 16" stroke="#ffffff" stroke-width="1.8" stroke-linecap="square" />
+          </svg>
+          Acme Systems
+        </a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/portal.html">Inline Portal Demo</a>
+          <a href="http://localhost:3000" target="_blank" rel="noreferrer">A-Destek Console</a>
+          <button type="button" class="btn" onclick="window.ADestek && window.ADestek.open()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            Contact Support
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          CONNECTED TO A-DESTEK (COMMUNITY EDITION)
+        </span>
+        <h1>Sample External HTML Website Connected to A-Destek</h1>
+        <p class="lead">
+          This standalone HTML site loads the zero-dependency Shadow DOM widget
+          with a single script tag. Submit a ticket from the floating support
+          button at the bottom right and watch it arrive instantly in your
+          A-Destek Admin Console.
+        </p>
+        <div class="actions">
+          <button type="button" class="btn" onclick="window.ADestek && window.ADestek.open()">
+            Open Floating Support Widget
+          </button>
+          <button type="button" class="btn btn-outline" onclick="window.ADestek && (window.ADestek.setLocale('tr'), window.ADestek.open())">
+            Widget: TR
+          </button>
+          <button type="button" class="btn btn-outline" onclick="window.ADestek && (window.ADestek.setLocale('en'), window.ADestek.open())">
+            Widget: EN
+          </button>
+          <a href="/portal.html" class="btn btn-outline">
+            Test Inline Portal Mode
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          </div>
+          <h2>Single Script Integration</h2>
+          <p>
+            No React, Vue, or CSS framework required. Styles remain completely
+            isolated inside Shadow DOM so host website CSS is never affected.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <h2>Two-Way Ticket Threading</h2>
+          <p>
+            Create a ticket here, reply from the A-Destek Console at port 3000,
+            then open My Tickets in the widget to view and respond to the thread.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+          <h2>Live White-Label License Check</h2>
+          <p>
+            Notice the "Powered by A-Destek" footer inside the widget right now.
+            Once you activate a Lifetime License and enable White-Label in
+            Projects, reloading this page removes it immediately.
+          </p>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div>
+          <strong style="font-size:13px;">Active Embed Configuration</strong>
+          <div class="mono" style="margin-top:4px;">
+            Project: Primary Website &middot; API: http://localhost:4000 &middot; Key: adk_live_YOUR_PROJECT_KEY
+          </div>
+        </div>
+        <a href="http://localhost:3000" target="_blank" rel="noreferrer" class="btn btn-outline">
+          Open Admin Console
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <span>Acme Systems Demo Site &mdash; A-Destek v0.1.0</span>
+        <span style="display:inline-flex;align-items:center;gap:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;text-transform:uppercase;letter-spacing:0.04em;color:#71717a;">
+          Powered by
+          <img src="http://localhost:4000/brand/atlas-software.png" alt="Atlas Software" style="height:20px;width:auto;object-fit:contain;" />
+        </span>
+      </div>
+    </footer>
+
+    <!-- A-Destek Universal Embeddable Widget -->
+    <script
+      src="http://localhost:4000/widget/a-destek.js"
+      data-api-url="http://localhost:4000"
+      data-project-key="adk_live_YOUR_PROJECT_KEY"
+      data-position="bottom-right"
+      defer
+    ></script>
+  </body>
+</html>

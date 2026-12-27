@@ -1,0 +1,14 @@
+{
+  "name": "@a-destek/widget",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --minify --format=iife --target=es2020 --outfile=dist/a-destek.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "esbuild src/index.ts --bundle --format=iife --target=es2020 --outfile=dist/a-destek.js --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.3"
+  }
+}
