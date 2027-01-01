@@ -41,6 +41,7 @@ final class ADestek_Support_Plugin {
 			'position'        => 'bottom-right',
 			'locale'          => 'auto',
 			'enable_floating' => '1',
+			'show_powered_by' => '0',
 		);
 	}
 
@@ -107,6 +108,7 @@ final class ADestek_Support_Plugin {
 			'position'        => $position,
 			'locale'          => $locale,
 			'enable_floating' => ! empty( $input['enable_floating'] ) ? '1' : '0',
+			'show_powered_by' => ! empty( $input['show_powered_by'] ) ? '1' : '0',
 		);
 	}
 
@@ -237,6 +239,18 @@ final class ADestek_Support_Plugin {
 						</label>
 					</div>
 
+					<div class="adestek-field">
+						<label class="adestek-checkbox">
+							<input
+								type="checkbox"
+								name="<?php echo esc_attr( self::OPTION_KEY ); ?>[show_powered_by]"
+								value="1"
+								<?php checked( $settings['show_powered_by'], '1' ); ?>
+							/>
+							<span><?php esc_html_e( 'Show "Powered by Atlas Software" credit in the public support widget (optional)', 'a-destek-support' ); ?></span>
+						</label>
+					</div>
+
 					<?php submit_button( __( 'Save Integration Settings', 'a-destek-support' ), 'primary adestek-submit' ); ?>
 				</form>
 
@@ -253,7 +267,7 @@ final class ADestek_Support_Plugin {
 				<div class="adestek-footer">
 					<span>A-Destek v<?php echo esc_html( self::VERSION ); ?></span>
 					<a href="https://adestek.atlasyazilim.org" target="_blank" rel="noopener noreferrer" class="adestek-powered">
-						<span>Powered by</span>
+						<span><?php esc_html_e( 'Powered by', 'a-destek-support' ); ?></span>
 						<img
 							src="<?php echo esc_url( $atlas_logo ); ?>"
 							alt="<?php echo esc_attr__( 'Atlas Software', 'a-destek-support' ); ?>"
@@ -285,10 +299,11 @@ final class ADestek_Support_Plugin {
 
 	private static function build_widget_config( array $settings, array $overrides = array() ): array {
 		$config = array(
-			'apiUrl'     => $settings['api_url'],
-			'projectKey' => $settings['project_key'],
-			'position'   => $settings['position'],
-			'mode'       => 'floating',
+			'apiUrl'       => $settings['api_url'],
+			'projectKey'   => $settings['project_key'],
+			'position'     => $settings['position'],
+			'mode'         => 'floating',
+			'hideBranding' => ( '1' !== $settings['show_powered_by'] ),
 		);
 
 		if ( ! empty( $settings['locale'] ) && 'auto' !== $settings['locale'] ) {

@@ -21,6 +21,7 @@ export interface ADestekInitConfig {
   mode?: "floating" | "inline";
   mount?: string | HTMLElement;
   customer?: ADestekCustomer;
+  hideBranding?: boolean;
 }
 
 interface RemoteProjectConfig {
@@ -1128,7 +1129,7 @@ class ADestekWidgetElement extends HTMLElement {
           ${contentHtml}
 
           ${
-            this.remote.hideBranding
+            this.config?.hideBranding || this.remote.hideBranding
               ? ""
               : `<div class="ad-footer">
                   <span class="ad-footer-version">A-Destek v0.1.0</span>

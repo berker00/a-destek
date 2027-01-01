@@ -1000,7 +1000,7 @@
 
           ${u}
 
-          ${this.remote.hideBranding?"":`<div class="ad-footer">
+          ${this.config?.hideBranding||this.remote.hideBranding?"":`<div class="ad-footer">
                   <span class="ad-footer-version">A-Destek v0.1.0</span>
                   <span class="ad-footer-powered">
                     <span>Powered by</span>

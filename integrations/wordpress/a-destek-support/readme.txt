@@ -8,11 +8,11 @@ Stable tag: 0.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Connect WordPress to a self-hosted A-Destek open-core ticket and support server with automatic HMAC user verification.
+Official WordPress connector for self-hosted A-Destek servers with Shadow DOM isolation, zero extra WP tables, and automatic HMAC-SHA256 SSO.
 
 == Description ==
 
-**A-Destek Support** connects your WordPress site to any self-hosted [A-Destek](https://adestek.atlasyazilim.org) Core API server with zero theme CSS conflicts and zero extra WordPress database tables.
+**A-Destek Support** is the official WordPress integration connector for the open-source, self-hosted [A-Destek](https://adestek.atlasyazilim.org) support and ticketing platform. Unlike traditional WordPress helpdesk plugins that store tickets inside your WordPress database, A-Destek Support bridges your WordPress site directly to your own A-Destek Core API server with **zero custom WordPress database tables**, **Shadow DOM CSS isolation**, and **automatic HMAC-SHA256 identity verification** for logged-in WordPress users.
 
 = Key Features =
 
@@ -22,7 +22,7 @@ Connect WordPress to a self-hosted A-Destek open-core ticket and support server 
 * **Bilingual Support (TR & EN):** Supports Turkish and English out of the box with per-site or automatic project language selection.
 * **Real-Time Two-Way Messaging:** Instant Server-Sent Events (SSE) agent replies, typing indicators, automated A-Destek Bot welcome messages, and random Ticket IDs (`TK-XXXX-XXXX`).
 * **Secure File Attachments:** Supports magic-byte validated uploads and in-app file inspection when enabled on your A-Destek server.
-* **Lightweight Architecture:** Stores only a single WordPress option (`adestek_support_settings`), cleanly removed upon uninstall.
+* **Lightweight & Clean Public Output:** Stores only a single WordPress option (`adestek_support_settings`), cleanly removed upon uninstall. Public widget credit badges are disabled by default and strictly opt-in from plugin settings.
 
 Learn more and self-host A-Destek at [adestek.atlasyazilim.org](https://adestek.atlasyazilim.org) or inspect the open-source repository on [GitHub](https://github.com/berker00/a-destek).
 
